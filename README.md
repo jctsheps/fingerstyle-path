@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fingerstyle Path
 
-## Getting Started
+A 16-week guitar course in short daily sessions: fingerstyle on odd weeks, all-round playing (barre chords, rhythm, fretboard) on even weeks, with one useful theory idea per week.
 
-First, run the development server:
+Weeks 1 to 4 are fully written. Weeks 5 to 16 are outlined on the path page.
+
+## Running it
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it is organised
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `content/` holds the course: `exercises.ts` (tab for every exercise), `sessions.ts` (the daily schedule), `theory.ts` (theory cards and quiz questions), `weeks.ts` (the 16-week outline and checkpoints).
+- `lib/tex.ts` has helpers that build tab from short descriptions such as a chord name and a picking or strumming pattern.
+- `components/TabPlayer.tsx` draws and plays tab with [alphaTab](https://alphatab.net).
+- `lib/progress.ts` stores progress in the browser's local storage.
+- `npm run validate` checks that every bar of tab adds up and that sessions refer to real exercises. It also runs before each build.
