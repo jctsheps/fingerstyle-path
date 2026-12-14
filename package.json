@@ -6,9 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "assets": "node scripts/copy-alphatab.mjs",
+    "predev": "node scripts/copy-alphatab.mjs",
+    "prebuild": "node scripts/copy-alphatab.mjs && tsx scripts/validate-content.ts",
+    "validate": "tsx scripts/validate-content.ts"
   },
   "dependencies": {
+    "@coderline/alphatab": "^1.9.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -21,6 +26,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
